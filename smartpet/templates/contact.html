@@ -170,7 +170,7 @@
                 };
                 const csrfToken = getCookie('csrftoken'); // Adjust the cookie name if needed
 
-                fetch("http://127.0.0.1:8000/api/addcontactus/", {
+                fetch("/api/addcontactus/", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
