@@ -6,7 +6,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import contactUsSerializers
-from datetime import datetime
+from django.utils import timezone
 
 # Create your views here.
 
@@ -60,10 +60,6 @@ def contactUS_POST(request):
     if request.method == 'POST':
         serializer = contactUsSerializers(data=request.data)
         if serializer.is_valid():
-            user_data=serializer.validated_data
-            now = datetime.now()
-            print("now =", now)
-            user_data['Uploded_time']=now
-            serializer.save()
+            serializer.save(Uploded_time=timezone.now())
             return Response("done", status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
