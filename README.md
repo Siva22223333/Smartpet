@@ -1,72 +1,56 @@
-# 🐾 SmartPet
+# SmartPet
 
-SmartPet is a simple web application designed for pet lovers. It helps users explore pet-related services and provides an easy-to-use interface with a clean and responsive design.
+A Django learning project that provides a responsive pet-services information website and a contact form with a REST API. This is an early-stage prototype, not a production service.
 
-## ✨ Features
+## Features
 
-- 🏠 Home Page
-- 🐶 Pet Services
-- 📖 About Page
-- 📞 Contact Page
-- 📱 Responsive Design
-- 🎨 Simple & User-Friendly Interface
+- Home, service, contact, about, explore, animal details, terms and privacy pages
+- Contact form backed by Django REST Framework and SQLite
+- Django admin for local development
 
-## 🛠️ Technologies Used
+Login, sign-up and selling routes are incomplete and not supported in this version.
 
-- Python
-- Django
-- HTML
-- CSS
-- JavaScript
+## Run locally
 
-## 🚀 Installation
-
-Clone the repository:
+Requirements: Python 3.12 (tested) and Git.
 
 ```bash
 git clone https://github.com/Siva22223333/Smartpet.git
-```
-
-Go to the project folder:
-
-```bash
 cd Smartpet
+python -m venv .venv
 ```
 
-Install the required packages:
+Activate the environment: Windows PowerShell: `.\.venv\Scripts\Activate.ps1`; macOS/Linux: `source .venv/bin/activate`.
 
 ```bash
-pip install -r requirements.txt
-```
-
-Run the development server:
-
-```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
 
-Open your browser and visit:
+Visit http://127.0.0.1:8000/. Migrations create the local SQLite database. Do not commit database files or credentials; use only dummy data for local tests. Development mode must not be exposed publicly.
 
-```
-http://127.0.0.1:8000/
-```
+To run the admin locally, create your own user using `python manage.py createsuperuser`.
 
-## 📂 Project Structure
+## Test
 
-```
-Smartpet/
-│── static/
-│── templates/
-│── manage.py
-│── README.md
+```bash
+python manage.py check
+python manage.py test
 ```
 
-## 👨‍💻 Author
+Tests use an isolated database. They cover public page rendering, contact submission and invalid field length.
 
-**Siva Shanmugam**
+## Project structure
 
-GitHub: https://github.com/Siva22223333
+- `pet/` – Django project configuration and routing
+- `smartpet/` – app views, models, templates, static assets, API, migrations and tests
+- `manage.py` – Django management entry point
 
----
+## Contribute
 
-⭐ If you like this project, don't forget to **Star** the repository!
+Report reproducible bugs using GitHub Issues, or open a pull request with a focused change and tests. Never include personal data, production credentials, or real contact-form submissions in an issue or commit. Useful starting points: accessibility, mobile styling, form validation, and completing unfinished routes.
+
+## License
+
+[MIT](LICENSE). Copyright 2026 Siva Shanmugam R.
